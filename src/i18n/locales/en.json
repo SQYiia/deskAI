@@ -1,0 +1,160 @@
+{
+  "chat": {
+    "title": "DeskAI Chat",
+    "send": "Send",
+    "stop": "Stop Generation",
+    "placeholder": "Type a message, Enter to send, Shift+Enter for new line...",
+    "placeholderGenerating": "AI is responding...",
+    "newChat": "New Chat",
+    "welcome": {
+      "title": "Welcome to DeskAI",
+      "description": "Your intelligent desktop assistant, ready to help anytime. Start a new conversation or select an existing one from the left."
+    },
+    "noModel": "No models available",
+    "selectModel": "Select Model",
+    "sidebar": {
+      "collapse": "Collapse Sidebar",
+      "expand": "Expand Sidebar"
+    },
+    "export": {
+      "title": "Export Conversation",
+      "markdown": "Export as Markdown",
+      "txt": "Export as TXT",
+      "json": "Export as JSON",
+      "success": "Export successful",
+      "failed": "Export failed"
+    },
+    "tokens": {
+      "totalConversation": "Total Tokens",
+      "lastRequest": "Last Request",
+      "prompt": "Prompt",
+      "completion": "Completion",
+      "total": "Total"
+    }
+  },
+  "conversation": {
+    "title": "Conversations",
+    "new": "New Chat",
+    "empty": "No conversations yet, click the button above to start",
+    "count": "conversations",
+    "delete": "Delete Conversation",
+    "rename": "Double-click to rename",
+    "yesterday": "Yesterday"
+  },
+  "message": {
+    "welcome": "Welcome to DeskAI",
+    "copySuccess": "Copied successfully",
+    "sendFailed": "Failed to send",
+    "requestFailed": "Request failed"
+  },
+  "settings": {
+    "title": "DeskAI Settings",
+    "close": "Close",
+    "tabs": {
+      "general": "General",
+      "providers": "Models",
+      "modelParams": "Parameters",
+      "shortcuts": "Shortcuts",
+      "network": "Network"
+    },
+    "general": {
+      "title": "General Settings",
+      "description": "Configure theme, language, and startup options",
+      "theme": "Theme",
+      "themeDark": "Dark",
+      "themeLight": "Light",
+      "themeSystem": "System",
+      "language": "Language",
+      "languageZh": "简体中文",
+      "languageEn": "English",
+      "autoStart": "Auto-start DeskAI on system startup",
+      "systemStartup": "System Startup"
+    },
+    "providers": {
+      "title": "Model Provider Management",
+      "description": "Add and manage AI model providers",
+      "add": "Add Provider",
+      "edit": "Edit Provider",
+      "addNew": "Add Provider",
+      "name": "Name",
+      "namePlaceholder": "e.g., OpenAI",
+      "baseUrl": "Base URL",
+      "baseUrlPlaceholder": "e.g., https://api.openai.com",
+      "apiKey": "API Key",
+      "apiKeyPlaceholder": "Enter your API Key",
+      "models": "Model List (comma separated)",
+      "modelsPlaceholder": "e.g., gpt-4o, gpt-3.5-turbo",
+      "setDefault": "Set as Default Provider",
+      "default": "Default",
+      "noProviders": "No providers yet, click the button above to add",
+      "deleteConfirm": "Are you sure you want to delete this provider? This action cannot be undone.",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "save": "Save",
+      "editBtn": "Edit",
+      "deleteBtn": "Delete"
+    },
+    "modelParams": {
+      "title": "Model Parameters",
+      "description": "Set default model parameters for conversations",
+      "temperature": "Temperature",
+      "temperatureDescription": "Controls output randomness. Lower values make output more deterministic and precise, higher values make it more random and creative.",
+      "precise": "Precise (0)",
+      "balanced": "Balanced (1)",
+      "creative": "Creative (2)",
+      "maxTokens": "Max Tokens",
+      "maxTokensDescription": "Controls maximum length of generated text. Larger values allow longer responses but may consume more resources.",
+      "topP": "Top P",
+      "topPDescription": "Nucleus sampling parameter. Controls vocabulary range considered by the model. 1.0 means all vocabulary, lower values limit to more likely words.",
+      "reset": "Reset to Defaults"
+    },
+    "shortcuts": {
+      "title": "Shortcut Settings",
+      "description": "Configure global shortcuts for quick access to DeskAI",
+      "globalShortcut": "Show/Hide DeskAI",
+      "globalShortcutDesc": "Press this shortcut anywhere to quickly open or hide DeskAI",
+      "instructions": "Shortcut Instructions",
+      "instruction1": "Global shortcuts work anywhere in the system, even when DeskAI is hidden",
+      "instruction2": "If the shortcut conflicts with other applications, you may need to modify system settings",
+      "instruction3": "Custom shortcuts are not supported in the current version, will be added in a future release",
+      "tip": "Tip",
+      "tipContent": "Shortcut customization is coming soon. Currently using Alt+Space as the default global shortcut."
+    },
+    "network": {
+      "title": "Network Proxy",
+      "description": "Configure proxy server to access external APIs",
+      "enable": "Enable Proxy",
+      "enableDesc": "Connect to AI services through a proxy server",
+      "type": "Proxy Type",
+      "host": "Host Address",
+      "hostPlaceholder": "127.0.0.1",
+      "port": "Port",
+      "portPlaceholder": "7890",
+      "address": "Proxy Address",
+      "instructions": "Instructions",
+      "instruction1": "HTTP proxy is suitable for most proxy tools like Clash, V2RayN",
+      "instruction2": "SOCKS5 proxy provides better performance and compatibility",
+      "instruction3": "New proxy settings will take effect on the next conversation",
+      "commonPorts": "Common Proxy Tool Default Ports",
+      "clash": "Clash",
+      "clashVerge": "Clash Verge",
+      "v2ray": "V2RayN",
+      "shadowsocks": "Shadowsocks"
+    }
+  },
+  "floatingBall": {
+    "newChat": "New Chat",
+    "settings": "Settings",
+    "exit": "Exit App"
+  },
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "minimize": "Minimize",
+    "hideWindow": "Hide Window"
+  }
+}

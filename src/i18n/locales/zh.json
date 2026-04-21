@@ -1,0 +1,160 @@
+{
+  "chat": {
+    "title": "DeskAI Chat",
+    "send": "发送",
+    "stop": "停止生成",
+    "placeholder": "输入消息，Enter 发送，Shift+Enter 换行...",
+    "placeholderGenerating": "AI 正在回复...",
+    "newChat": "开始新对话",
+    "welcome": {
+      "title": "欢迎使用 DeskAI",
+      "description": "你的智能桌面助手，随时为你提供帮助。开始一个新的对话，或者从左侧选择一个已有对话。"
+    },
+    "noModel": "暂无可用模型",
+    "selectModel": "选择模型",
+    "sidebar": {
+      "collapse": "收起侧边栏",
+      "expand": "展开侧边栏"
+    },
+    "export": {
+      "title": "导出对话",
+      "markdown": "导出为 Markdown",
+      "txt": "导出为 TXT",
+      "json": "导出为 JSON",
+      "success": "导出成功",
+      "failed": "导出失败"
+    },
+    "tokens": {
+      "totalConversation": "对话总 Token",
+      "lastRequest": "本次请求",
+      "prompt": "提示词",
+      "completion": "补全",
+      "total": "总计"
+    }
+  },
+  "conversation": {
+    "title": "对话列表",
+    "new": "新建对话",
+    "empty": "暂无对话，点击上方按钮开始",
+    "count": "个对话",
+    "delete": "删除对话",
+    "rename": "双击重命名",
+    "yesterday": "昨天"
+  },
+  "message": {
+    "welcome": "欢迎使用 DeskAI",
+    "copySuccess": "复制成功",
+    "sendFailed": "发送失败",
+    "requestFailed": "请求失败"
+  },
+  "settings": {
+    "title": "DeskAI 设置",
+    "close": "关闭",
+    "tabs": {
+      "general": "通用",
+      "providers": "模型管理",
+      "modelParams": "模型参数",
+      "shortcuts": "快捷键",
+      "network": "网络"
+    },
+    "general": {
+      "title": "通用设置",
+      "description": "配置主题、语言和开机启动等选项",
+      "theme": "主题",
+      "themeDark": "暗色",
+      "themeLight": "亮色",
+      "themeSystem": "跟随系统",
+      "language": "语言",
+      "languageZh": "简体中文",
+      "languageEn": "English",
+      "autoStart": "开机自动启动 DeskAI",
+      "systemStartup": "系统启动"
+    },
+    "providers": {
+      "title": "模型供应商管理",
+      "description": "添加和管理 AI 模型供应商",
+      "add": "添加供应商",
+      "edit": "编辑供应商",
+      "addNew": "添加供应商",
+      "name": "名称",
+      "namePlaceholder": "例如：OpenAI",
+      "baseUrl": "Base URL",
+      "baseUrlPlaceholder": "例如：https://api.openai.com",
+      "apiKey": "API Key",
+      "apiKeyPlaceholder": "输入你的 API Key",
+      "models": "模型列表（用逗号分隔）",
+      "modelsPlaceholder": "例如：gpt-4o, gpt-3.5-turbo",
+      "setDefault": "设为默认供应商",
+      "default": "默认",
+      "noProviders": "暂无供应商，点击上方按钮添加",
+      "deleteConfirm": "确定要删除这个供应商吗？此操作不可撤销。",
+      "delete": "删除",
+      "cancel": "取消",
+      "save": "保存",
+      "editBtn": "编辑",
+      "deleteBtn": "删除"
+    },
+    "modelParams": {
+      "title": "模型参数",
+      "description": "设置对话时使用的默认模型参数",
+      "temperature": "Temperature",
+      "temperatureDescription": "控制输出的随机性。较低的值使输出更确定和精确，较高的值使输出更随机和创造性。",
+      "precise": "精确 (0)",
+      "balanced": "平衡 (1)",
+      "creative": "创意 (2)",
+      "maxTokens": "Max Tokens",
+      "maxTokensDescription": "控制生成文本的最大长度。较大的值允许更长的回复，但可能消耗更多资源。",
+      "topP": "Top P",
+      "topPDescription": "核采样参数。控制模型考虑的词汇范围。1.0 表示考虑所有词汇，较低的值限制为更可能的词汇。",
+      "reset": "恢复默认值"
+    },
+    "shortcuts": {
+      "title": "快捷键设置",
+      "description": "配置全局快捷键以快速访问 DeskAI",
+      "globalShortcut": "显示/隐藏 DeskAI",
+      "globalShortcutDesc": "在任何界面按下此快捷键可快速打开或隐藏 DeskAI",
+      "instructions": "快捷键说明",
+      "instruction1": "全局快捷键在系统任何地方都有效，即使 DeskAI 处于隐藏状态",
+      "instruction2": "如果快捷键与其他应用冲突，可能需要修改系统设置",
+      "instruction3": "当前版本暂不支持自定义快捷键，将在后续版本中添加",
+      "tip": "提示",
+      "tipContent": "快捷键修改功能即将推出。目前默认使用 Alt+Space 作为全局快捷键。"
+    },
+    "network": {
+      "title": "网络代理",
+      "description": "配置代理服务器以访问外部 API",
+      "enable": "启用代理",
+      "enableDesc": "通过代理服务器连接 AI 服务",
+      "type": "代理类型",
+      "host": "主机地址",
+      "hostPlaceholder": "127.0.0.1",
+      "port": "端口",
+      "portPlaceholder": "7890",
+      "address": "代理地址",
+      "instructions": "使用说明",
+      "instruction1": "HTTP 代理适用于大多数代理工具，如 Clash、V2RayN",
+      "instruction2": "SOCKS5 代理提供更好的性能和兼容性",
+      "instruction3": "修改代理设置后，新设置将在下次对话时生效",
+      "commonPorts": "常见代理工具默认端口",
+      "clash": "Clash",
+      "clashVerge": "Clash Verge",
+      "v2ray": "V2RayN",
+      "shadowsocks": "Shadowsocks"
+    }
+  },
+  "floatingBall": {
+    "newChat": "新建对话",
+    "settings": "设置",
+    "exit": "退出应用"
+  },
+  "common": {
+    "confirm": "确认",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "close": "关闭",
+    "minimize": "最小化",
+    "hideWindow": "隐藏窗口"
+  }
+}
