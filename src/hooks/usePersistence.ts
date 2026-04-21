@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react'
 import { useChatStore } from '../stores/chatStore'
 import { useRoleStore } from '../stores/roleStore'
+import { useSettingsStore } from '../stores/settingsStore'
 import { loadAllConversations, saveAllConversations, deleteConversationFile } from '../services/persistenceService'
 
 const SAVE_DEBOUNCE_MS = 500
@@ -19,6 +20,10 @@ export function usePersistence() {
       if (isInitializedRef.current) return
       
       try {
+        // 加载应用设置（确保 ChatWindow 启动时加载已保存的模型配置）
+        const { loadSettings } = useSettingsStore.getState()
+        await loadSettings()
+        
         // 加载角色数据
         const { loadRoles } = useRoleStore.getState()
         await loadRoles()

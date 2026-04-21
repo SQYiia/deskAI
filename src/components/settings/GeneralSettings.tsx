@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { open } from '@tauri-apps/plugin-dialog'
 import i18n from '../../i18n'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { setAutostart, getAutostartStatus } from '../../services/systemService'
@@ -10,9 +11,11 @@ function GeneralSettings() {
     theme,
     language,
     autoStart,
+    exportPath,
     setTheme,
     setLanguage,
     setAutoStart,
+    setExportPath,
   } = useSettingsStore()
 
   // 加载自启动状态
@@ -135,6 +138,43 @@ function GeneralSettings() {
             {t('settings.general.autoStart')}
           </span>
         </label>
+      </div>
+
+      {/* 导出路径设置 */}
+      <div className="bg-[var(--bg-secondary)] rounded-[var(--radius-lg)] p-6 border border-[var(--border-color)]">
+        <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">{t('settings.general.exportPath')}</label>
+        <p className="text-xs text-[var(--text-secondary)] mb-4">{t('settings.general.exportPathDescription')}</p>
+        <div className="flex items-center gap-3">
+          <div className="flex-1 px-4 py-2.5 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-primary)] text-sm text-[var(--text-secondary)] truncate">
+            {exportPath || t('settings.general.exportPathDefault')}
+          </div>
+          <button
+            onClick={async () => {
+              try {
+                const selected = await open({ directory: true })
+                if (selected) {
+                  setExportPath(selected as string)
+                }
+              } catch (error) {
+                console.error('选择导出路径失败:', error)
+              }
+            }}
+            className="px-4 py-2.5 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-primary)] text-sm text-[var(--text-primary)] hover:border-[var(--accent-color)]/30 hover:text-[var(--accent-color)] transition-all duration-200 flex-shrink-0"
+          >
+            {t('settings.general.selectExportPath')}
+          </button>
+          {exportPath && (
+            <button
+              onClick={() => setExportPath('')}
+              className="px-3 py-2.5 rounded-[var(--radius-md)] text-sm text-[var(--text-secondary)] hover:text-red-400 hover:bg-red-500/10 transition-all duration-200 flex-shrink-0"
+              title={t('common.delete')}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
     </div>
   )

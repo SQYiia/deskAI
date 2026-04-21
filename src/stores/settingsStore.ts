@@ -35,6 +35,9 @@ export interface Settings {
   proxyType: 'http' | 'socks5'
   proxyHost: string
   proxyPort: number
+
+  // 导出设置
+  exportPath: string
 }
 
 const defaultProviders: Partial<ModelProvider>[] = [
@@ -85,6 +88,7 @@ const defaultSettings: Settings = {
   proxyType: 'http',
   proxyHost: '127.0.0.1',
   proxyPort: 7890,
+  exportPath: '',
 }
 
 interface SettingsStore extends Settings {
@@ -110,6 +114,7 @@ interface SettingsStore extends Settings {
   setProxyType: (type: Settings['proxyType']) => void
   setProxyHost: (host: string) => void
   setProxyPort: (port: number) => void
+  setExportPath: (path: string) => void
 
   // Persistence
   loadSettings: () => Promise<void>
@@ -281,6 +286,11 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     get().saveSettings()
   },
 
+  setExportPath: (exportPath) => {
+    set({ exportPath })
+    get().saveSettings()
+  },
+
   // Persistence
   loadSettings: async () => {
     if (get().isLoading) return
@@ -358,6 +368,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
           proxyType: get().proxyType,
           proxyHost: get().proxyHost,
           proxyPort: get().proxyPort,
+          exportPath: get().exportPath,
         }
 
         await writeTextFile(configPath, JSON.stringify(settingsToSave, null, 2))

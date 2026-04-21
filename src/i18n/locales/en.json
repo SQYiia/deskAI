@@ -68,7 +68,11 @@
       "languageZh": "简体中文",
       "languageEn": "English",
       "autoStart": "Auto-start DeskAI on system startup",
-      "systemStartup": "System Startup"
+      "systemStartup": "System Startup",
+      "exportPath": "Export Location",
+      "exportPathDescription": "Set the default save path for chat export",
+      "selectExportPath": "Select Folder",
+      "exportPathDefault": "Not set (choose each time)"
     },
     "providers": {
       "title": "Model Provider Management",

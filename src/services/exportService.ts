@@ -116,7 +116,8 @@ function getFileFilter(format: ExportFormat) {
  */
 export async function exportConversation(
   conversation: Conversation,
-  format: ExportFormat
+  format: ExportFormat,
+  defaultDir?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
     // 生成默认文件名
@@ -126,7 +127,7 @@ export async function exportConversation(
 
     // 显示保存对话框
     const filePath = await save({
-      defaultPath: defaultName,
+      defaultPath: defaultDir ? `${defaultDir}/${defaultName}` : defaultName,
       filters: [getFileFilter(format)],
     })
 

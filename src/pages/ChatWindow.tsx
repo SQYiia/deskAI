@@ -19,18 +19,18 @@ const WelcomePage: React.FC<{ onCreateConversation: () => void }> = ({ onCreateC
   const { t } = useTranslation()
   return (
     <div className="flex-1 flex flex-col items-center justify-center bg-[var(--bg-primary)] p-8">
-      <div className="w-20 h-20 rounded-[var(--radius-xl)] bg-gradient-to-br from-[#667eea] via-[#764ba2] to-[#f093fb] flex items-center justify-center mb-8 shadow-2xl shadow-purple-500/20 animate-fade-in-up">
-        <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="w-12 h-12 rounded-[var(--radius-xl)] bg-gradient-to-br from-[#667eea] via-[#764ba2] to-[#f093fb] flex items-center justify-center mb-5 shadow-2xl shadow-purple-500/20 animate-fade-in-up">
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
         </svg>
       </div>
-      <h2 className="text-3xl font-bold text-[var(--text-primary)] mb-3 tracking-tight">{t('chat.welcome.title')}</h2>
-      <p className="text-[var(--text-secondary)] text-center mb-10 max-w-md text-base leading-relaxed">
+      <h2 className="text-xl font-bold text-[var(--text-primary)] mb-2 tracking-tight">{t('chat.welcome.title')}</h2>
+      <p className="text-[var(--text-secondary)] text-center mb-6 max-w-md text-sm leading-relaxed">
         {t('chat.welcome.description')}
       </p>
       <button
         onClick={onCreateConversation}
-        className="flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-[#667eea] to-[#764ba2] hover:from-[#7c8ef0] hover:to-[#8b5fc4] text-white rounded-[var(--radius-lg)] transition-all duration-300 font-medium shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/30 hover:scale-105"
+        className="flex items-center gap-2.5 px-5 py-2.5 bg-gradient-to-r from-[#667eea] to-[#764ba2] hover:from-[#7c8ef0] hover:to-[#8b5fc4] text-white rounded-[var(--radius-lg)] transition-all duration-300 font-medium shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/30 hover:scale-105"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -60,6 +60,7 @@ function ChatWindow() {
     providers,
     defaultProviderId,
     defaultModel,
+    exportPath,
     setDefaultProvider,
     setDefaultModel,
   } = useSettingsStore()
@@ -143,15 +144,17 @@ function ChatWindow() {
     }
   }, [appendToStreamingMessage, finalizeStreamingMessage, setMessageError, setIsGenerating, setCurrentStreamingId, currentStreamingId])
 
-  // 应用关闭前保存
+  // 应用关闭前保存（使用 Tauri 窗口事件，比 beforeunload 更可靠）
   useEffect(() => {
-    const handleBeforeUnload = () => {
-      saveImmediately()
-    }
+    const currentWin = getCurrentWindow()
+    const unlistenPromise = currentWin.onCloseRequested(async (event) => {
+      event.preventDefault()
+      await saveImmediately()
+      await currentWin.hide()
+    })
     
-    window.addEventListener('beforeunload', handleBeforeUnload)
     return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload)
+      unlistenPromise.then(fn => fn())
     }
   }, [saveImmediately])
 
@@ -277,7 +280,7 @@ function ChatWindow() {
     const conversation = getCurrentConversation()
     if (!conversation) return
 
-    const result = await exportConversation(conversation, format)
+    const result = await exportConversation(conversation, format, exportPath || undefined)
     if (result.success) {
       // 导出成功，可以显示提示
       console.log('导出成功')
